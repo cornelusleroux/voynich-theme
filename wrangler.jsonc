@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers & Pages: deploy the showcase as Workers Static Assets.
+  "name": "voynich-theme",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+  },
+}

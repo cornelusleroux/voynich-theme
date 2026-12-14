@@ -1,0 +1,114 @@
+{
+  "hematite": {
+    "name": "Hematite",
+    "classification": "Material",
+    "reference": "#985746",
+    "hueRotation": -9,
+    "chromaMultiplier": 1.2
+  },
+  "burnt-ochre": {
+    "name": "Burnt Ochre",
+    "classification": "Derived",
+    "reference": "#A46545",
+    "hueRotation": 8,
+    "chromaMultiplier": 1.12
+  },
+  "weld": {
+    "name": "Weld",
+    "classification": "Derived",
+    "reference": "#C29A6D",
+    "hueRotation": 21,
+    "lightnessStep": { "dark": 0.06 },
+    "chromaMultiplier": 1.12
+  },
+  "copper-green": {
+    "name": "Copper Green",
+    "classification": "Material",
+    "reference": "#5A745E",
+    "hueRotation": -12,
+    "chromaMultiplier": 1.35
+  },
+  "copper-wash": {
+    "name": "Copper Wash",
+    "classification": "Derived",
+    "reference": "#82987D",
+    "hueRotation": 44,
+    "chromaMultiplier": 1.35
+  },
+  "azurite": {
+    "name": "Azurite",
+    "classification": "Material",
+    "reference": "#394C5D",
+    "hueRotation": 4,
+    "chromaMultiplier": 1.55
+  },
+  "violet-lake": {
+    "name": "Violet Lake",
+    "classification": "Extension",
+    "reference": "#9E698A"
+  },
+  "iron-earth": {
+    "name": "Iron Earth",
+    "classification": "Derived",
+    "reference": "#876845",
+    "lightnessStep": { "light": 0.05 },
+    "hueRotation": 0,
+    "chromaMultiplier": 0.85
+  },
+  "madder-lake": {
+    "name": "Madder Lake",
+    "classification": "Extension",
+    "reference": "#B64057",
+    "hueRotation": -5
+  },
+  "red-lead": {
+    "name": "Red Lead",
+    "classification": "Extension",
+    "reference": "#D56832",
+    "hueRotation": -3
+  },
+  "yellow-ochre": {
+    "name": "Yellow Ochre",
+    "classification": "Extension",
+    "reference": "#C2862A",
+    "hueRotation": 0,
+    "chromaMultiplier": 1,
+    "lightnessStep": 0.05
+  },
+  "malachite": {
+    "name": "Malachite",
+    "classification": "Extension",
+    "reference": "#399664"
+  },
+  "verdigris": {
+    "name": "Verdigris",
+    "classification": "Extension",
+    "reference": "#299998",
+    "hueRotation": 8,
+    "chromaMultiplier": 1,
+    "lightnessStep": 0.07
+  },
+  "indigo": {
+    "name": "Indigo",
+    "classification": "Extension",
+    "reference": "#606F9F",
+    "hueRotation": 7,
+    "chromaMultiplier": 1.15,
+    "lightnessStep": 0.036
+  },
+  "folium": {
+    "name": "Folium",
+    "classification": "Extension",
+    "reference": "#925D98",
+    "hueRotation": -9,
+    "chromaMultiplier": 1.08
+  },
+  "gall-brown": {
+    "name": "Gall Brown",
+    "classification": "Material",
+    "reference": "#6F5A45",
+    "hueRotation": 0,
+    "chromaMultiplier": 0.85,
+    "lightnessStep": 0.105
+  }
+}

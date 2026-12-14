@@ -1,0 +1,52 @@
+{
+  "name": "Dusk",
+  "appearance": "dark",
+  "neutrals": {
+    "vellum": "#382F29",
+    "grain": "#413730",
+    "stain": "#605045",
+    "faded": "#B6A38C",
+    "dilute": "#D4BFA4",
+    "ink": "#E1CEB4",
+    "deep": "#F6E9D4",
+    "dense": "#FFF6E7"
+  },
+  "primary": {
+    "hematite": "#DC8E7F",
+    "burnt-ochre": "#D19666",
+    "weld": "#C7B87D",
+    "copper-green": "#91AE8E",
+    "copper-wash": "#7BB1AC",
+    "azurite": "#8FA7C6",
+    "violet-lake": "#C892AE",
+    "iron-earth": "#B7A183"
+  },
+  "secondary": {
+    "madder-lake": "#F18090",
+    "red-lead": "#EC8855",
+    "yellow-ochre": "#DCAB59",
+    "malachite": "#61B98F",
+    "verdigris": "#71CBD7",
+    "indigo": "#A8AAE2",
+    "folium": "#C290CF",
+    "gall-brown": "#D3C3AF"
+  },
+  "bright": {
+    "hematite": "#E3B2A8",
+    "burnt-ochre": "#DBB79A",
+    "weld": "#D6CDAA",
+    "copper-green": "#B3C5B1",
+    "copper-wash": "#A7C7C3",
+    "azurite": "#B2C0D4",
+    "violet-lake": "#D6B4C4",
+    "iron-earth": "#CBBDAB",
+    "madder-lake": "#F2ABB3",
+    "red-lead": "#EEB092",
+    "yellow-ochre": "#E3C598",
+    "malachite": "#9BCCB2",
+    "verdigris": "#A7D9E0",
+    "indigo": "#C2C4E7",
+    "folium": "#D2B3DA",
+    "gall-brown": "#DFD5C9"
+  }
+}

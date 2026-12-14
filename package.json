@@ -1,0 +1,23 @@
+{
+  "name": "voynich",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc && prettier --check . && uv run ruff check scripts && uv run ruff format --check scripts",
+    "format": "prettier --write . && uv run ruff format scripts",
+    "generate": "bun scripts/palette.ts",
+    "report": "bun scripts/report.ts",
+    "export": "bun scripts/export.ts",
+    "build": "bun site/build.ts",
+    "dev": "bun site/dev.ts"
+  },
+  "prettier": {
+    "printWidth": 105
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.0"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "voynich",
+  "displayName": "Voynich",
+  "publisher": "cornelusleroux",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Voynich Dawn",
+        "uiTheme": "vs",
+        "path": "./themes/voynich-dawn.json"
+      },
+      {
+        "label": "Voynich Noon",
+        "uiTheme": "vs",
+        "path": "./themes/voynich-noon.json"
+      },
+      {
+        "label": "Voynich Dusk",
+        "uiTheme": "vs-dark",
+        "path": "./themes/voynich-dusk.json"
+      },
+      {
+        "label": "Voynich Night",
+        "uiTheme": "vs-dark",
+        "path": "./themes/voynich-night.json"
+      }
+    ]
+  }
+}

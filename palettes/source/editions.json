@@ -1,0 +1,70 @@
+{
+  "dawn": {
+    "name": "Dawn",
+    "appearance": "light",
+    "lightnessLimit": 0.49,
+    "chromaMultiplier": 0.94,
+    "hueRotation": 0,
+    "neutrals": {
+      "vellum": "#E9DDCB",
+      "grain": "#E2D5C1",
+      "stain": "#C5AD8E",
+      "faded": "#675746",
+      "dilute": "#564736",
+      "ink": "#483A2C",
+      "deep": "#32271D",
+      "dense": "#241D15"
+    }
+  },
+  "noon": {
+    "name": "Noon",
+    "appearance": "light",
+    "lightnessLimit": 0.515,
+    "chromaMultiplier": 1.14,
+    "hueRotation": -2,
+    "neutrals": {
+      "vellum": "#F5F1E8",
+      "grain": "#EEE8DC",
+      "stain": "#CBBCA1",
+      "faded": "#706454",
+      "dilute": "#584D41",
+      "ink": "#37322D",
+      "deep": "#302820",
+      "dense": "#201B17"
+    }
+  },
+  "dusk": {
+    "name": "Dusk",
+    "appearance": "dark",
+    "lightnessLimit": 0.72,
+    "chromaMultiplier": 0.91,
+    "hueRotation": 5,
+    "neutrals": {
+      "vellum": "#382F29",
+      "grain": "#413730",
+      "stain": "#605045",
+      "faded": "#B6A38C",
+      "dilute": "#D4BFA4",
+      "ink": "#E1CEB4",
+      "deep": "#F6E9D4",
+      "dense": "#FFF6E7"
+    }
+  },
+  "night": {
+    "name": "Night",
+    "appearance": "dark",
+    "lightnessLimit": 0.735,
+    "chromaMultiplier": 1.16,
+    "hueRotation": -5,
+    "neutrals": {
+      "vellum": "#212120",
+      "grain": "#2C2B28",
+      "stain": "#49453C",
+      "faded": "#AA9E87",
+      "dilute": "#CDBFA4",
+      "ink": "#E7DECE",
+      "deep": "#F3EBD9",
+      "dense": "#FFF9ED"
+    }
+  }
+}

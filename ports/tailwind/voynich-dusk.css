@@ -1,0 +1,26 @@
+@theme {
+  --color-voynich-hematite: #DC8E7F;
+  --color-voynich-burnt-ochre: #D19666;
+  --color-voynich-weld: #C7B87D;
+  --color-voynich-copper-green: #91AE8E;
+  --color-voynich-copper-wash: #7BB1AC;
+  --color-voynich-azurite: #8FA7C6;
+  --color-voynich-violet-lake: #C892AE;
+  --color-voynich-iron-earth: #B7A183;
+  --color-voynich-madder-lake: #F18090;
+  --color-voynich-red-lead: #EC8855;
+  --color-voynich-yellow-ochre: #DCAB59;
+  --color-voynich-malachite: #61B98F;
+  --color-voynich-verdigris: #71CBD7;
+  --color-voynich-indigo: #A8AAE2;
+  --color-voynich-folium: #C290CF;
+  --color-voynich-gall-brown: #D3C3AF;
+  --color-voynich-vellum: #382F29;
+  --color-voynich-grain: #413730;
+  --color-voynich-stain: #605045;
+  --color-voynich-faded: #B6A38C;
+  --color-voynich-dilute: #D4BFA4;
+  --color-voynich-ink: #E1CEB4;
+  --color-voynich-deep: #F6E9D4;
+  --color-voynich-dense: #FFF6E7;
+}

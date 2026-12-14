@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en" data-edition="Noon" data-accent="hematite">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voynich — A manuscript color theme</title>
+    <link rel="icon" href="assets/voynich.svg" type="image/svg+xml" sizes="any" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="theme.js"></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top">
+          <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+            <filter id="flower" color-interpolation-filters="sRGB">
+              <feFlood style="flood-color: var(--accent)" />
+              <feComposite in2="SourceAlpha" operator="in" />
+            </filter>
+          </svg>
+          <img src="assets/voynich.svg" width="37" height="37" alt="" />
+          Voynich
+        </a>
+        <div class="switch" role="group" aria-label="Edition">
+          <button data-edition="Dawn" aria-label="Dawn"><img class="icon" src="assets/icons/sunrise.svg" alt="" /> Dawn</button>
+          <button data-edition="Noon" aria-label="Noon"><img class="icon" src="assets/icons/sun.svg" alt="" /> Noon</button>
+          <button data-edition="Dusk" aria-label="Dusk"><img class="icon" src="assets/icons/sunset.svg" alt="" /> Dusk</button>
+          <button data-edition="Night" aria-label="Night"><img class="icon" src="assets/icons/moon-star.svg" alt="" /> Night</button>
+        </div>
+        <template id="accent"><input type="radio" name="accent" /></template>
+        <div id="accent-options" role="radiogroup" aria-label="Accent"></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="hero">
+        <div>
+          <h1>
+            Voynich
+            <em id="edition"></em>
+          </h1>
+          <p>A color theme inspired by the inks and pigments of the Voynich manuscript.</p>
+        </div>
+        <figure>
+          <img
+            src="assets/folio.png"
+            alt="A painted plant with red and green leaves and a branching root"
+            width="1369"
+            height="611"
+          />
+          <figcaption>Beinecke MS 408 &ensp;·&ensp; Folio 3r</figcaption>
+        </figure>
+      </div>
+
+      <section id="palette">
+        <div class="heading">
+          <h2>Pigments</h2>
+          <div class="reference-control">
+            <label>
+              <input type="checkbox" id="references" />
+              Show references
+            </label>
+            <small>Left: reference · Right: edition</small>
+          </div>
+        </div>
+        <template id="swatch">
+          <div class="swatch">
+            <button class="reference"></button>
+            <button class="color">
+              <span class="chip"></span>
+              <span class="name"></span><small></small>
+            </button>
+          </div>
+        </template>
+        <div id="primary" class="row"></div>
+        <div id="secondary" class="row"></div>
+        <div id="neutrals" class="row"></div>
+        <details>
+          <summary>Base16 &amp; Contrast</summary>
+          <template id="metric">
+            <div><small></small><span></span><small></small></div>
+          </template>
+          <div id="metrics"></div>
+        </details>
+      </section>
+
+      <section id="specimens">
+        <h2>Code Specimens</h2>
+        <div class="pair">
+          <article>
+            <h3>Python</h3>
+            <pre
+              tabindex="0"
+            ><code><span class="red">from</span> typing <span class="red">import</span> NamedTuple
+
+
+<span class="red">class</span> <span class="cyan">Folio</span>(<span class="cyan">NamedTuple</span>):
+    number: <span class="cyan">int</span>
+    title: <span class="cyan">str</span>
+    painted: <span class="cyan">bool</span>
+
+
+<span class="red">def</span> <span class="blue">painted_titles</span>(folios: <span class="cyan">list</span>[<span class="cyan">Folio</span>]):
+    <span class="comment"># Read in folio order.</span>
+    ordered = <span class="blue">sorted</span>(folios)
+    <span class="red">return</span> [f.title <span class="red">for</span> f <span class="red">in</span> ordered <span class="red">if</span> f.painted]
+
+
+folios = [
+    <span class="cyan">Folio</span>(<span class="orange">12</span>, <span class="green">"Roots"</span>, <span class="gold">True</span>),
+    <span class="cyan">Folio</span>(<span class="orange">1</span>, <span class="green">"Notes"</span>, <span class="gold">False</span>),
+    <span class="cyan">Folio</span>(<span class="orange">3</span>, <span class="green">"Herbal"</span>, <span class="gold">True</span>),
+]
+<span class="violet">print</span>(<span class="green">"<span class="brown">\n</span>"</span>.<span class="blue">join</span>(<span class="blue">painted_titles</span>(folios)))</code></pre>
+          </article>
+
+          <article>
+            <h3>TypeScript</h3>
+            <pre
+              tabindex="0"
+            ><code><span class="red">type</span> <span class="cyan">Folio</span> = {
+  number: <span class="cyan">number</span>;
+  title: <span class="cyan">string</span>;
+  painted: <span class="cyan">boolean</span>;
+};
+
+<span class="red">function</span> <span class="blue">paintedTitles</span>(folios: <span class="cyan">Folio</span>[]) {
+  <span class="comment">// Read in folio order.</span>
+  <span class="red">return</span> folios
+    .<span class="blue">filter</span>(f =&gt; f.painted)
+    .<span class="blue">sort</span>((a, b) =&gt; a.number - b.number)
+    .<span class="blue">map</span>(f =&gt; f.title);
+}
+
+<span class="red">const</span> folios: <span class="cyan">Folio</span>[] = [
+  {number: <span class="orange">12</span>, title: <span class="green">"Roots"</span>, painted: <span class="gold">true</span>},
+  {number: <span class="orange">1</span>, title: <span class="green">"Notes"</span>, painted: <span class="gold">false</span>},
+  {number: <span class="orange">3</span>, title: <span class="green">"Herbal"</span>, painted: <span class="gold">true</span>},
+];
+
+<span class="violet">console</span>.<span class="blue">log</span>(<span class="blue">paintedTitles</span>(folios).<span class="blue">join</span>(<span class="green">"<span class="brown">\n</span>"</span>));</code></pre>
+          </article>
+
+          <article class="terminal">
+            <h3>Terminal</h3>
+            <pre><span class="blue">~/manuscripts/voynich</span> <span class="violet">main</span> <span class="modified">●</span>
+<span class="prompt">❯</span> ls -l
+<span class="comment">drwxr-xr-x</span>  <span class="blue">folios/</span>
+<span class="comment">drwxr-xr-x</span>  <span class="blue">pigments/</span>
+<span class="comment">-rw-r--r--</span>  catalogue.py
+<span class="comment">-rw-r--r--</span>  manuscript.md
+
+<span class="prompt">❯</span> python catalogue.py
+<span class="success">✓ Indexed 116 folios</span>
+<span class="warning">! 3 incomplete entries</span>
+<span class="error">✗ Missing illustration: f. 12r</span>
+<span class="prompt">❯</span> <span class="cursor"> </span></pre>
+            <div class="ansi-scroll">
+              <template id="tone"><button class="tone"></button></template>
+              <table id="ansi" aria-label="ANSI colors">
+                <thead><tr><td></td></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Normal</th></tr>
+                  <tr><th scope="row">Bright</th></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="ports">
+        <div class="heading">
+          <h2>Ports</h2>
+          <a href="https://github.com/cornelusleroux/voynich-theme#ports">Installation on GitHub →</a>
+        </div>
+        <div class="ports">
+          <a href="https://github.com/cornelusleroux/voynich-theme/tree/master/ports/omarchy">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path class="shade" d="M11 11L85 9L80 14L15 16ZM81 80L80 14L85 9L86 85ZM26 71L71 70L76 75L21 76Z"/>
+              <path class="paint" fill-opacity=".34" fill-rule="evenodd" d="M10 11Q48 11 85 9L86 85L56 86L56 81L81 80Q81 47 80 14L50 15L50 25L25 26L26 71Q49 70 71 70L70 25L65 25L65 20L75 19L76 75L51 76L51 86L11 87ZM15 16L45 15L45 20L20 21L20 46L15 46ZM15 51L20 51L21 76L46 76L46 81L16 82Z"/>
+              <path class="fine" d="M11 20L15 16M11 25L15 21M11 30L15 26M22 39L24 37M22 44L24 42M22 49L24 47M72 35L74 33M72 40L74 38M72 45L74 43M72 50L74 48M32 85L35 82M38 85L41 82M44 85L47 82M82 74L85 71M82 79L85 76M82 84L85 81"/>
+            </svg>
+            Omarchy
+          </a>
+          <a href="https://github.com/cornelusleroux/voynich-theme/tree/master/ports/kde">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path class="wash" fill-rule="evenodd" d="M40 9L54 8L57 18L64 21L74 16L82 26L76 34L79 41L89 43L88 56L78 58L74 66L80 75L70 82L62 77L55 79L53 89L40 88L38 78L30 74L21 79L13 69L19 61L16 54L7 52L8 39L19 37L22 30L17 21L27 14L35 20L41 18ZM28 47A20 20 0 1 0 68 47A20 20 0 1 0 28 47"/>
+              <path d="M40 9L54 8L57 18L64 21L74 16L82 26L76 34L79 41L89 43L88 56L78 58L74 66L80 75L70 82L62 77L55 79L53 89L40 88L38 78L30 74L21 79L13 69L19 61L16 54L7 52L8 39L19 37L22 30L17 21L27 14L35 20L41 18ZM28 47C28 20 69 21 68 48C67 74 28 74 28 47Z"/>
+              <path class="fine" d="M24 50C18 19 64 11 72 42M71 54Q64 76 41 71M44 12L45 18M48 12L49 17M72 22L77 27M69 24L74 29M82 46L81 53M85 46L84 52M18 69L24 75M21 66L27 73M10 43L17 42M10 47L16 46"/>
+              <path class="paint" d="M39 38L45 36L44 48L55 35L59 37L49 47L59 58L53 60L44 50L44 59L39 60Z"/>
+            </svg>
+            KDE Plasma
+          </a>
+          <a href="https://github.com/cornelusleroux/voynich-theme/tree/master/ports/xcursors">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path class="wash" d="M20 7Q49 31 78 54L53 53L67 82L52 89L39 60L21 78Z"/>
+              <path class="shade" d="M21 78L21 69L40 52L55 82L65 78L67 82L52 89L39 60ZM53 53L50 48L71 48L78 54Z"/>
+              <path d="M20 7Q49 31 78 54L53 53Q60 68 67 82L52 89L39 60L21 78Q21 42 20 7Z"/>
+              <path class="fine" d="M25 23Q26 40 25 56M30 21L45 33M50 37L58 43M24 65L31 58M24 70L34 60M46 65L51 76M54 85L55 81M58 83L59 79M62 81L63 77"/>
+            </svg>
+            X Cursors
+          </a>
+          <a href="https://github.com/cornelusleroux/voynich-theme/tree/master/ports/hyprcursors">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <g transform="rotate(-32 48 48)">
+                <path class="wash" d="M45 6C34 24 19 34 19 49Q19 72 41 77L40 89L55 89L54 77Q78 72 77 49C77 34 62 23 51 6L51 21C61 34 70 40 69 50C68 76 27 75 27 49Q27 40 45 21Z"/>
+                <path class="shade" d="M41 76Q47 78 54 76L54 82L41 82ZM21 53Q31 74 54 70Q27 77 21 53Z"/>
+                <path d="M45 6C34 24 19 34 19 49Q19 72 41 77L40 89L55 89L54 77Q78 72 77 49C77 34 62 23 51 6L51 21C61 34 70 40 69 50C68 76 27 75 27 49Q27 40 45 21ZM41 77Q48 78 54 77M41 82L54 82"/>
+                <path class="fine" d="M41 18Q21 40 23 49M57 21L67 34M71 39L74 46M72 54L75 57M70 60L73 63M67 65L70 68M62 69L65 72M44 85L46 87M49 85L51 87"/>
+              </g>
+            </svg>
+            Hyprcursors
+          </a>
+          <a href="https://github.com/cornelusleroux/voynich-theme/tree/master/ports/ghostty">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path class="wash" d="M16 46Q17 13 48 10Q78 10 80 42L80 73Q76 89 58 81Q48 88 38 81Q18 91 16 73Z"/>
+              <path class="shade" d="M17 52Q20 86 38 77Q49 83 58 76Q74 84 79 62L79 75Q74 89 58 81Q48 88 38 81Q18 91 16 73Z"/>
+              <path d="M16 72L16 43C15 24 29 10 47 10C66 9 80 23 80 42L80 71C80 83 68 88 58 81Q49 89 38 81C28 89 16 84 16 72Z"/>
+              <path stroke-width="5.5" d="M29 34L43 42L29 50M54 42H69"/>
+              <path class="fine" d="M20 39Q23 16 46 14M57 15Q67 18 72 27M21 59L21 69M24 65L25 72M70 66L76 60M70 71L76 65M70 76L76 70M29 78L37 76M43 78Q48 81 54 77"/>
+            </svg>
+            Ghostty
+          </a>
+          <a href="https://github.com/cornelusleroux/voynich-theme/tree/master/ports/konsole">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path class="wash" d="M8 20L85 16L88 73L8 77ZM16 31L16 69L81 67L79 28Z" fill-rule="evenodd"/>
+              <path d="M8 19Q49 20 85 16L88 74Q50 74 9 77Z M15 31L79 28L81 67Q46 67 16 70Z"/>
+              <path class="shade" d="M10 77L87 74L84 79L14 82ZM17 32L79 29L79 34L21 36L21 68L17 69Z"/>
+              <path class="fine" d="M9 77L14 82L84 79L88 74M15 31L20 36L21 69M20 36L79 33M40 25L78 23M15 78L18 81M20 77L23 81M25 77L28 81M30 77L34 81M36 77L39 80M42 76L45 80"/>
+              <path class="solid" d="M16 23a2 2 0 1 0 .1 0M24 23a2 2 0 1 0 .1 0M32 22.5a2 2 0 1 0 .1 0"/>
+              <path d="M31 42L44 51L32 61L31 58L39 51L30 45Z M51 58L67 57L67 60L51 61Z" class="paint"/>
+            </svg>
+            Konsole
+          </a>
+          <a href="https://github.com/cornelusleroux/voynich-theme/tree/master/ports/vscode">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path class="wash" fill-rule="evenodd" d="M8 30L18 22L36 35L68 7L87 16L88 79L69 89L36 61L18 74L8 66L26 48ZM49 48L68 63L68 33Z"/>
+              <path class="shade" d="M8 66L68 7L68 33L18 74ZM69 89L68 63L88 79Z"/>
+              <path d="M8 30L18 22L36 35L68 7L87 16Q86 48 88 79L69 89L36 61L18 74L8 66L26 48ZM49 48L68 63L68 33ZM68 7Q67 48 69 89M8 66L36 35M18 74L49 48"/>
+              <path class="fine" d="M72 14L83 19L84 75M12 30L26 43M40 60L64 80M56 24L64 28M52 28L60 32M48 32L56 36M44 36L52 40M72 77L80 73M72 82L82 77"/>
+            </svg>
+            VS Code
+          </a>
+          <a href="https://github.com/cornelusleroux/voynich-theme/tree/master/ports/nvim">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path class="wash" d="M15 27L29 12L66 61L65 12L80 24L81 73L67 85L29 37L30 84L14 72Z"/>
+              <path class="shade" d="M16 28L29 13L29 38L67 84L67 62L29 13ZM67 61L79 26L81 73L67 85Z"/>
+              <path d="M15 27L29 12L66 61L65 12L80 24L81 73L67 85L29 37L30 84L14 72ZM29 12L29 37M66 61L67 85M16 28L29 37M66 61L81 73"/>
+              <path class="fine" d="M18 34L17 70L27 78M33 22L63 62M35 29L61 65M69 20L70 59M73 24L73 49M24 44L24 72M18 50L24 54M18 55L24 59M18 60L24 64M70 67L71 77M74 70L74 75"/>
+            </svg>
+            Neovim
+          </a>
+          <a href="https://github.com/cornelusleroux/voynich-theme/tree/master/ports/opencode">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path class="wash" fill-rule="evenodd" d="M16 14L77 11L80 79L17 83ZM29 26L30 69L66 67L64 24Z"/>
+              <path class="shade" d="M30 48L65 46L66 67L30 69ZM17 83L80 79L86 73L82 84L24 88Z"/>
+              <path d="M16 14Q46 14 77 11L80 79L17 83ZM29 26L64 24L66 67L30 69ZM30 48L65 46M77 11L84 17L86 76L80 79M17 83L24 88L82 84L86 76"/>
+              <path class="fine" d="M20 18L73 15M20 21L21 78L75 75M34 51L34 65M39 50L39 59M44 50L44 56M48 50L48 54M81 57L85 54M81 63L85 60M81 69L85 66M81 75L85 72"/>
+            </svg>
+            OpenCode
+          </a>
+          <a href="https://github.com/cornelusleroux/voynich-theme/tree/master/ports/inkscape">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path class="wash" d="M22 68L31 30L57 23L76 44L65 61Z M54 19L66 8L89 33L79 43Z"/>
+              <path d="M22 68L31 30Q45 30 57 23L75 43Q68 47 65 61Q43 61 22 68Z M53 19L65 8L89 33L78 45Z"/>
+              <path class="shade" d="M24 67L71 40L75 43L64 61Z M58 24L62 21L81 41L76 45Z"/>
+              <path d="M22 68L44 47M43 42C47 36 55 44 50 48C46 53 39 47 43 42Z M59 23L55 26M72 46L77 43"/>
+              <path class="fine" d="M28 59L34 34Q45 34 54 29M37 58L60 55L65 48M58 16L82 41M62 13L68 20M65 12L71 18M11 41L22 69L54 85"/>
+              <path d="M7 39L12 37L14 42L9 44Z M51 82L57 82L57 88L51 88Z M18 69L22 64L27 68L23 73Z" class="paint"/>
+              <path d="M9 17Q11 87 84 82"/>
+            </svg>
+            Inkscape
+          </a>
+          <a href="https://github.com/cornelusleroux/voynich-theme/tree/master/ports/libreoffice">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path class="wash" d="M19 12L56 9L78 29L80 83L18 87ZM26 36L71 34L71 73L26 76Z" fill-rule="evenodd"/>
+              <path d="M19 12Q36 12 56 9L78 29L80 83Q46 82 18 87ZM56 9L55 31L78 29M27 21L47 20M27 27L40 26M27 37L69 35M27 43L60 42M26 51L71 49L71 73L26 76ZM27 59L70 57M27 68L71 65M42 51L41 75M56 50L57 74"/>
+              <path class="shade" d="M55 30L57 10L78 29ZM27 51L71 49L70 57L27 59ZM26 60L41 59L41 75L26 76Z"/>
+              <path class="fine" d="M22 18L21 83L76 80M59 17L59 27L71 26M61 19L67 24M45 71L52 70M61 62L67 61M60 70L65 69"/>
+            </svg>
+            LibreOffice
+          </a>
+          <a href="https://github.com/cornelusleroux/voynich-theme/tree/master/ports/latex">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path class="wash" d="M12 12Q35 19 47 40L52 41Q61 20 71 35L65 49Q64 66 46 71L20 83L38 60L13 67L6 45L5 29Z"/>
+              <path class="shade" d="M21 81L42 57Q52 64 64 49Q60 67 42 71ZM9 52Q26 47 37 55L12 65Z"/>
+              <path d="M47 40Q52 44 55 35Q61 24 71 35L92 39L71 38Q69 45 64 49C61 69 45 67 20 84L25 77L17 78L24 72L16 73Q31 68 39 59"/>
+              <path d="M47 40Q33 20 11 12L18 20L7 17L16 25L5 23L14 30L4 30L13 36L4 37L13 42L5 45L15 47L7 52L18 52L10 59L22 57L15 65L28 60L24 67L39 59"/>
+              <path class="fine" d="M18 20Q33 25 39 35M16 25Q30 29 37 38M14 30Q28 32 35 41M13 36Q27 36 34 44M13 42Q25 40 33 47M15 47Q26 45 32 50M18 52Q27 49 32 53M22 57L33 55M28 60L35 57M39 59Q47 63 57 55M54 41L58 40L56 44L60 44L59 47L64 49M32 70L47 64M59 36L68 35"/>
+              <circle class="solid" cx="64" cy="35" r="2.7"/>
+            </svg>
+            LaTeX
+          </a>
+          <a href="https://github.com/cornelusleroux/voynich-theme/tree/master/ports/css">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path class="wash" d="M7 56L48 41L89 55L47 80ZM8 38L50 21L87 39L46 61Z"/>
+              <path d="M23 49L7 56L47 80L89 55L74 49M24 31L8 38L46 61L87 39L72 31M7 22L49 7L88 22L46 45Z"/>
+              <path class="shade" d="M7 22L46 45L88 22L49 7ZM8 38L46 61L87 39L46 67ZM7 56L47 80L89 55L47 86Z"/>
+              <path class="fine" d="M7 22L7 27L46 50L88 26L88 22M8 38L8 43L46 67L87 44L87 39M7 56L7 61L47 86L89 60L89 55M46 45L46 50M46 61L46 67M47 80L47 86M25 22L49 13L71 22L46 35Z"/>
+            </svg>
+            CSS
+          </a>
+          <a href="https://github.com/cornelusleroux/voynich-theme/tree/master/ports/tailwind">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path class="wash" d="M7 41Q21 20 46 29C77 42 81 10 66 13C80 3 96 27 75 41Q63 49 41 39Q20 31 7 41ZM10 62Q20 43 46 51Q71 61 86 50Q70 72 49 63Q23 51 10 62Z"/>
+              <path d="M7 41Q20 19 47 29C79 42 80 11 67 14Q60 15 63 22C50 13 72 1 82 15C95 34 75 52 45 40Q21 31 7 41ZM10 62Q22 42 46 51Q71 61 86 50Q70 72 49 63Q23 51 10 62Z"/>
+              <path class="fine" d="M13 36Q24 25 47 33Q71 44 80 26M56 40Q77 45 83 30M17 57Q29 49 48 56Q68 63 78 57M9 49Q19 41 33 44M45 20Q30 15 20 21"/>
+              <path d="M16 73C39 58 67 83 47 87Q38 88 39 80Q43 85 47 80Q49 70 16 73Z"/>
+            </svg>
+            Tailwind CSS
+          </a>
+          <a href="https://github.com/cornelusleroux/voynich-theme/tree/master/ports/base16">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <path class="wash" d="M13 15L80 12L83 80L15 83Z"/>
+              <path class="shade" d="M30 14L47 13L47 30L31 31ZM64 13L80 12L81 29L65 30ZM14 32L31 31L31 48L14 49ZM48 30L65 30L65 47L48 47ZM31 48L48 47L49 64L32 65ZM66 47L82 46L82 63L66 64ZM15 66L32 65L32 82L15 83ZM49 64L66 64L66 81L49 82Z"/>
+              <path d="M13 15L80 12L83 80L15 83ZM30 14L32 82M47 13L49 82M64 13L66 81M14 32L81 29M14 49L82 46M15 66L82 63"/>
+              <path class="fine" d="M18 22L23 18M18 27L27 19M23 28L27 24M35 55L40 51M35 60L45 51M40 61L45 56M52 38L59 33M52 43L62 34M57 43L62 39M70 71L75 67M70 77L79 68M75 77L79 73"/>
+            </svg>
+            Base16
+          </a>
+        </div>
+        <div class="generate">
+          <h3>Generate with <span id="command-accent"></span></h3>
+          <p>Run from the repository root to build all four editions for Omarchy, KDE Plasma, X Cursors and Hyprcursors.
+            <a href="https://github.com/cornelusleroux/voynich-theme#development">Build requirements</a></p>
+          <div class="command">
+            <code id="command">bun run export <span>--accent <span id="command-slug"></span></span> <span>--cursors</span></code>
+            <button id="copy-command" aria-label="Copy generation command">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+                <rect x="5" y="5" width="9" height="10" rx="1.5"/>
+                <path d="M3 11H2Q1 11 1 10V2Q1 1 2 1H9Q10 1 10 2V3"/>
+              </svg>
+              Copy
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="comparison">
+        <template id="comparison-head">
+          <tr><th scope="col"></th><th scope="col" aria-label="Reference">Ref.</th></tr>
+        </template>
+        <template id="column">
+          <th scope="col">
+            <div class="tones"><span>N<span>ormal</span></span><span>B<span>right</span></span></div>
+          </th>
+        </template>
+        <template id="comparison-row">
+          <tr><th scope="row"></th><td></td></tr>
+        </template>
+        <details>
+          <summary><h2>Edition Comparison</h2></summary>
+
+          <h3 id="pigments">Primary Pigments</h3>
+          <table class="catalogue" id="core" aria-label="Primary pigments"></table>
+
+          <h3>Secondary Pigments</h3>
+          <table class="catalogue" id="alternatives" aria-label="Secondary pigments"></table>
+
+          <h3>Vellum &amp; Ink</h3>
+          <table class="catalogue" id="paper" aria-label="Neutral colors"></table>
+        </details>
+      </section>
+
+      <section id="sources">
+        <h2>Origins</h2>
+        <p>
+          The palette draws on the vellum, iron gall ink and mineral pigments of the Voynich
+          manuscript. Eight pigment references come from Yale’s digitized facsimile, including the
+          red of a painted star and the blue of a flower. The other eight draw on the wider medieval
+          pigment tradition.
+        </p>
+        <p>
+          Each edition imagines the manuscript in a different light, adjusting the colors to keep
+          text legible and syntax easy to distinguish.
+        </p>
+        <p><a href="https://github.com/cornelusleroux/voynich-theme/blob/master/PALETTE.md">Sampling notes and color recipes →</a></p>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <a class="back-to-top" href="#top">↑ Back to top</a>
+      <span class="version">Voynich · Public preview · <a href="https://github.com/cornelusleroux/voynich-theme">GitHub</a></span>
+      <span class="sources">
+        <a href="https://collections.library.yale.edu/catalog/2002046">Yale facsimile</a>
+        <a href="https://library.yale.edu/sites/default/files/2026-06/voynich_analysis.pdf">McCrone analysis</a>
+      </span>
+    </footer>
+
+    <output></output>
+  </body>
+</html>

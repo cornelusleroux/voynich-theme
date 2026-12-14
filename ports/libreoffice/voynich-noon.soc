@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ooo:color-table xmlns:ooo="http://openoffice.org/2004/office"
+                 xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0">
+  <draw:color draw:name="Hematite" draw:color="#A34643"/>
+  <draw:color draw:name="Burnt Ochre" draw:color="#9B5116"/>
+  <draw:color draw:name="Weld" draw:color="#7F6413"/>
+  <draw:color draw:name="Copper Green" draw:color="#557047"/>
+  <draw:color draw:name="Copper Wash" draw:color="#2E7469"/>
+  <draw:color draw:name="Azurite" draw:color="#2B4D6C"/>
+  <draw:color draw:name="Violet Lake" draw:color="#8A5178"/>
+  <draw:color draw:name="Iron Earth" draw:color="#715332"/>
+  <draw:color draw:name="Madder Lake" draw:color="#B22A5A"/>
+  <draw:color draw:name="Red Lead" draw:color="#AF3C07"/>
+  <draw:color draw:name="Yellow Ochre" draw:color="#7C4E00"/>
+  <draw:color draw:name="Malachite" draw:color="#037943"/>
+  <draw:color draw:name="Verdigris" draw:color="#076064"/>
+  <draw:color draw:name="Indigo" draw:color="#4E5796"/>
+  <draw:color draw:name="Folium" draw:color="#814E9D"/>
+  <draw:color draw:name="Gall Brown" draw:color="#513D2B"/>
+  <draw:color draw:name="Vellum" draw:color="#F5F1E8"/>
+  <draw:color draw:name="Grain" draw:color="#EEE8DC"/>
+  <draw:color draw:name="Stain" draw:color="#CBBCA1"/>
+  <draw:color draw:name="Faded" draw:color="#706454"/>
+  <draw:color draw:name="Dilute" draw:color="#584D41"/>
+  <draw:color draw:name="Ink" draw:color="#37322D"/>
+  <draw:color draw:name="Deep" draw:color="#302820"/>
+  <draw:color draw:name="Dense" draw:color="#201B17"/>
+</ooo:color-table>
